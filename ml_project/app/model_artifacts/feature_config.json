@@ -1,0 +1,53 @@
+{
+  "feature_cols": [
+    "distance_km",
+    "rider_availability",
+    "traffic_proxy",
+    "order_density_2km",
+    "is_weekend",
+    "festival_flag",
+    "hist_avg_delivery_time_zone",
+    "hour_of_day",
+    "supply_demand_ratio",
+    "hour_sin",
+    "hour_cos",
+    "city_Bengaluru",
+    "city_Delhi",
+    "city_Mumbai",
+    "weather_Cloudy",
+    "weather_Extreme Heat",
+    "weather_Heavy Rain",
+    "weather_Light Rain",
+    "day_of_week_Monday",
+    "day_of_week_Saturday",
+    "day_of_week_Sunday",
+    "day_of_week_Thursday",
+    "day_of_week_Tuesday",
+    "day_of_week_Wednesday"
+  ],
+  "city_levels": [
+    "Ahmedabad",
+    "Bengaluru",
+    "Delhi",
+    "Mumbai"
+  ],
+  "weather_levels": [
+    "Clear",
+    "Cloudy",
+    "Extreme Heat",
+    "Heavy Rain",
+    "Light Rain"
+  ],
+  "dow_levels": [
+    "Friday",
+    "Monday",
+    "Saturday",
+    "Sunday",
+    "Thursday",
+    "Tuesday",
+    "Wednesday"
+  ],
+  "city_dummy_prefix": "city_",
+  "weather_dummy_prefix": "weather_",
+  "dow_dummy_prefix": "day_of_week_"
+}

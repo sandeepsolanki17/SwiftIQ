@@ -1,0 +1,49 @@
+# SwiftIQ — Docker Compose
+# Usage:
+#   docker compose up --build
+#
+# Services:
+#   frontend  → nginx on port 80  (serves React + proxies /api/* to backend)
+#   backend   → uvicorn on port 8000 (FastAPI + XGBoost)
+
+services:
+
+  # ── Backend ─────────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .                # project root (so ml_project/ is in build context)
+      dockerfile: backend/Dockerfile
+    container_name: swiftiq-backend
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ML_PROJECT_ROOT=/app
+      - PORT=8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - swiftiq-net
+
+  # ── Frontend ─────────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    container_name: swiftiq-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - swiftiq-net
+
+networks:
+  swiftiq-net:
+    driver: bridge
